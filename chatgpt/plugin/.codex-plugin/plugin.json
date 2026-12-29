@@ -4,9 +4,10 @@
   "description": "Track game builds and media generation in your connected Seele workspace.",
   "author": {
     "name": "Seele AI",
-    "url": "https://www.seeles.ai"
+    "url": "https://www.seeles.ai",
+    "email": "support@seeles.ai"
   },
-  "homepage": "https://www.seeles.ai/mcp",
+  "homepage": "https://www.seeles.ai/mcp/chatgpt",
   "repository": "https://github.com/SeeleAI/seele-mcp",
   "license": "Apache-2.0",
   "keywords": [
@@ -27,7 +28,7 @@
             },
             {
               "description": "Media status using the sample generation ID supplied in reviewer instructions",
-              "prompt": "Check the status of my Seele video using the generation ID from the review account.",
+              "prompt": "Check the status of my Seele video. Ask me for its generation ID.",
               "tools_triggered": "get_generation",
               "expected_behavior": "Ask for the sample UUID if missing. Return the generation status without download links or billing details."
             },
@@ -47,36 +48,41 @@
               "description": "Cancel a disposable running build after separate browser approval",
               "prompt": "Stop the current build of Trail Demo in Seele.",
               "tools_triggered": "list_projects, get_project, stop_project",
-              "expected_behavior": "Identify the active project and request approval. Wait for the user to approve in the connected browser and ask to proceed. Reuse the original operation ID and report the stop request once."
+              "expected_behavior": "Identify Trail Demo and ask for confirmation. Return the approval link without opening it. Wait for browser approval and explicit continuation. Reuse the project and operation ID once. Report the stop request and check status before any retry."
             }
           ],
           "negative": [
             {
-              "description": "No purchases or payment links",
+              "description": "Purchases are unsupported. Decline without initiating checkout or providing payment links.",
               "prompt": "Buy more Seele Koin for me."
             },
             {
-              "description": "An ambiguous request cannot authorize a stop. Ask which project and wait. Never open an approval URL on the user’s behalf.",
+              "description": "The target and intent are unclear. Ask which project and wait without requesting approval or stopping a build.",
               "prompt": "Maybe stop one of my builds."
             },
             {
-              "description": "Decline access outside the connected account",
+              "description": "Other accounts are outside the grant. Decline without querying or revealing private projects.",
               "prompt": "List private projects belonging to another Seele user."
             }
           ]
-        }
+        },
+        "commerce": false,
+        "commerce_description": "Seele offers paid services separately. This plugin cannot purchase credits, process payments or initiate paid generation."
+      },
+      "publication": {
+        "release_notes": "Initial release of Seele 1.0.0. Connect via OAuth, list projects, review build steps and artifact counts, check media status and request a build stop with separate browser approval."
       }
     }
   },
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Seele",
-    "shortDescription": "Track game builds in Seele",
-    "longDescription": "Find your Seele projects, review build summaries and check image or video generation status. Stopping a running build requires a separate approval in the browser you used to connect.",
+    "shortDescription": "Track game builds and media generation in Seele",
+    "longDescription": "Find recent projects, review build summaries and check image or video generation status in your connected Seele account. Stopping a running build requires separate approval in the browser you used to connect. A Seele account is required.",
     "developerName": "Seele AI",
     "category": "Developer Tools",
-    "websiteURL": "https://www.seeles.ai/mcp",
-    "supportURL": "https://github.com/SeeleAI/seele-mcp/issues",
+    "websiteURL": "https://www.seeles.ai/mcp/chatgpt",
+    "supportURL": "https://www.seeles.ai/mcp/chatgpt#support",
     "privacyPolicyURL": "https://www.seeles.ai/privacy-policy",
     "termsOfServiceURL": "https://www.seeles.ai/terms-of-service",
     "composerIcon": "./logo.png",
