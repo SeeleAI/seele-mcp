@@ -52,7 +52,7 @@ access. It does not remove content already shown in the conversation.
 
 Deploy the updated web consent page before enabling the ChatGPT endpoint.
 Verify the OpenAPI environment has OAuth KV, the cache binding and the existing
-directory review table (`claude_reviews` in the OpenAPI D1 schema). A missing
+directory review table (`mcp_reviews` in the OpenAPI D1 schema). A missing
 table prevents cancellation. Use a dedicated test account with sample data.
 
 Before release, test DCR, S256 PKCE, refresh, denial, disconnect and reconnect
@@ -84,6 +84,11 @@ Before adding creation tools, review the [commerce rules](https://developers.ope
 verify billing safeguards in Code4Agent and update the listing and review cases.
 
 ## Before submitting
+
+Use the [submission checklist](chatgpt-submission-checklist.md),
+[reviewer instructions](chatgpt-review.md), [test record](chatgpt-test-cases.md)
+and [recording script](chatgpt-demo-script.md). These files stay outside the ZIP.
+
 
 - Verify the organization, domain, support channel and brand rights.
 - Use a dedicated reviewer account with at least four sample projects,
